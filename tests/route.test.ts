@@ -7,8 +7,10 @@ const { north } = vi.hoisted(() => ({ north: (roadKm: number) => ({ lat: 13 + ro
 vi.mock("@/data/mandis.json", () => ({ default: { "S|D|A": north(8), "S|D|B": north(42), "S|D|C": north(55) } }));
 vi.mock("@/lib/prices/fetchPrices", () => ({ getPrices: vi.fn() }));
 vi.mock("@/lib/geo/geocode", () => ({ geocodePlace: vi.fn() }));
+vi.mock("@/lib/ai/parseQuery", () => ({ parseQuery: vi.fn() }));
 
 import { POST } from "@/app/api/advice/route";
+import { parseQuery } from "@/lib/ai/parseQuery";
 import { formatRupees } from "@/lib/format";
 import { geocodePlace } from "@/lib/geo/geocode";
 import { getPrices } from "@/lib/prices/fetchPrices";
@@ -77,4 +79,20 @@ test("no prices in range returns 200 with no_data", async () => {
 
 test("formatRupees uses Indian grouping", () => {
   expect(formatRupees(215000)).toBe("₹2,15,000");
+});
+
+test("free text is parsed, then answered like a form", async () => {
+  vi.mocked(parseQuery).mockResolvedValue({ crop: "Tomato", quantityQuintals: 20, place: "Madanapalle" });
+  const res = await post({ text: "20 quintals tomato near Madanapalle" });
+  expect(res.status).toBe(200);
+  expect((await res.json()).advice.recommended.market).toBe("B");
+});
+
+test("free text we can't understand returns 422 with an example", async () => {
+  vi.mocked(parseQuery).mockResolvedValue(null);
+  const res = await post({ text: "hello" });
+  expect(res.status).toBe(422);
+  expect(await res.json()).toEqual({
+    error: "parse_failed", message: 'Please say crop, quantity and village, e.g. "20 quintals tomato near Madanapalle".',
+  });
 });

@@ -1,7 +1,8 @@
 import { z } from "zod";
 import mandis from "@/data/mandis.json";
 import { buildAdvice, withDistances } from "@/lib/advice/buildAdvice";
-import { templateSentence } from "@/lib/ai/phrase";
+import { parseQuery } from "@/lib/ai/parseQuery";
+import { phraseAdvice } from "@/lib/ai/phrase";
 import { DEFAULT_RATE_PER_KM, DEMO_CROPS, DEMO_STATES } from "@/lib/config";
 import { geocodePlace } from "@/lib/geo/geocode";
 import { getPrices } from "@/lib/prices/fetchPrices";
@@ -23,25 +24,30 @@ const fail = (error: ErrorCode, message: string) => Response.json({ error, messa
 
 const ASK_AGAIN = 'Please say crop, quantity and village, e.g. "20 quintals tomato near Madanapalle".';
 
-export async function POST(request: Request): Promise<Response> {
-  const parsed = Body.safeParse(await request.json().catch(() => null));
-  if (!parsed.success) return fail("parse_failed", ASK_AGAIN);
-  const { crop, quantity, unit, place, ratePerKm } = parsed.data;
-
+async function readQuery(body: z.infer<typeof Body>): Promise<Query | Response> {
+  const { crop, quantity, unit, place, text } = body;
+  if (text && !crop) return (await parseQuery(text)) ?? fail("parse_failed", ASK_AGAIN);
   if (!crop || !place) return fail("parse_failed", ASK_AGAIN);
   if (!DEMO_CROPS.includes(crop)) {
     return fail("unknown_crop", `We don't cover ${crop} yet. Try ${DEMO_CROPS.join(", ")}.`);
   }
   if (!quantity || quantity <= 0) return fail("bad_quantity", "Enter a quantity greater than zero.");
-  const query: Query = { crop, quantityQuintals: toQuintals(quantity, unit), place };
+  return { crop, quantityQuintals: toQuintals(quantity, unit), place };
+}
+
+export async function POST(request: Request): Promise<Response> {
+  const parsed = Body.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) return fail("parse_failed", ASK_AGAIN);
+  const query = await readQuery(parsed.data);
+  if (query instanceof Response) return query;
 
   const [farmer, prices] = await Promise.all([geocodePlace(query.place), getPrices(query.crop, DEMO_STATES)]);
   if (!farmer) return fail("place_not_found", `Couldn't find "${query.place}". Try a nearby town.`);
 
   const advice = buildAdvice({
     items: withDistances(medianByMandi(prices.rows), mandis as Record<string, LatLon>, farmer),
-    quantityQuintals: query.quantityQuintals, ratePerKm,
+    quantityQuintals: query.quantityQuintals, ratePerKm: parsed.data.ratePerKm,
     referenceDate: prices.asOf, source: prices.source, asOf: prices.asOf,
   });
-  return Response.json({ query, advice, sentence: templateSentence(advice, query.crop) });
+  return Response.json({ query, advice, sentence: await phraseAdvice(advice, query.crop) });
 }
