@@ -2,13 +2,13 @@
 
 **Sell where you take home more.** SahiDaam tells a small farmer which mandi leaves them with the most money after transport, not just which one has the highest price.
 
-Say or type "20 quintals tomato near Madanapalle". SahiDaam gets the day's government mandi prices, subtracts the cost of getting there, and answers in plain English, on screen and out loud.
+Say or type "20 quintals tomato near Madanapalle". SahiDaam gets the latest government mandi prices, subtracts the cost of getting there, and answers in plain English, on screen and out loud.
 
 Built solo for the Adaptics Open Innovation Hackathon (MnM), 2026.
 
 ## How it decides
 
-1. Get mandi prices from Agmarknet through [data.gov.in](https://data.gov.in).
+1. Get mandi prices from Agmarknet through [data.gov.in](https://data.gov.in): today's, and up to 3 days back for mandis that haven't reported yet.
 2. Take one price per mandi: the median across the varieties it reported that day.
 3. Estimate road distance (straight line × 1.3) and keep mandis within 100 km.
 4. Take home = price × quantity − distance × transport cost per km.
@@ -21,6 +21,8 @@ If the live feed is down, slow or empty, the app uses `data/snapshot.json` and s
 ## Limits
 
 - Tomato, onion and potato, in Andhra Pradesh, Karnataka and Tamil Nadu. English only.
+- Prices are averages for the day; what a farmer gets depends on quality and variety.
+- Tamil Nadu's Uzhavar Sandhai farmers' markets are left out, because their retail prices would mislead a farmer with a full load.
 - Distances are estimates. Mandi fees, loading and spoilage are not counted.
 - Voice input needs a browser with speech recognition, such as Chrome. Typing works everywhere.
 

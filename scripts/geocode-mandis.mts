@@ -6,9 +6,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { DEMO_CROPS, DEMO_STATES } from "@/lib/config";
 import { haversineKm } from "@/lib/geo/distance";
 import { nominatim } from "@/lib/geo/geocode";
-import { fetchRecords } from "@/lib/prices/fetchPrices";
-import { medianByMandi, normalizeRecords } from "@/lib/prices/normalize";
-import type { LatLon } from "@/lib/types";
+import { fetchRecords, matching } from "@/lib/prices/fetchPrices";
+import { medianByMandi } from "@/lib/prices/normalize";
+import type { LatLon, PriceRow } from "@/lib/types";
 
 const FILE = "data/mandis.json";
 const MAX_KM_FROM_DISTRICT = 150;
@@ -20,10 +20,10 @@ async function lookUp(query: string): Promise<LatLon | null> {
   return nominatim(query);
 }
 
-const raw: unknown[] = [];
-for (const crop of DEMO_CROPS) for (const state of DEMO_STATES) raw.push(...(await fetchRecords(crop, state)));
+const rows: PriceRow[] = [];
+for (const crop of DEMO_CROPS) rows.push(...matching(await fetchRecords(crop), crop, DEMO_STATES));
 
-const wanted = new Map(medianByMandi(normalizeRecords(raw)).map((m) => [m.key, m]));
+const wanted = new Map(medianByMandi(rows).map((m) => [m.key, m]));
 const missing = [...wanted.values()].filter((m) => !mandis[m.key]);
 console.log(`${wanted.size} mandis reporting, ${missing.length} to look up`);
 
@@ -33,7 +33,8 @@ for (const { key, state, district, market } of missing) {
   const area = `${district}, ${state}`;
   if (!districts.has(area)) districts.set(area, await lookUp(`${area}, India`));
   const centre = districts.get(area) ?? null;
-  const town = market.replace(/\(.*?\)/g, "").replace(/\bAPMC\b/gi, "").trim(); // "Kolar(Main) APMC" → "Kolar"
+  // "V. Kota Sub-yard of AMC Palamaneru" → "V. Kota", "Vellore RM" → "Vellore"
+  const town = market.replace(/\(.*?\)/g, "").replace(/\bSub-yard of\b.*/i, "").replace(/\b(APMC|RM)\b/g, "").trim();
   const found = (await lookUp(`${town}, ${area}, India`)) ?? (await lookUp(`${town}, ${state}, India`));
   const plausible = found && (!centre || haversineKm(found, centre) <= MAX_KM_FROM_DISTRICT);
   const point = plausible ? found : centre;

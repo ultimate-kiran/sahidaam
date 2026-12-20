@@ -52,3 +52,16 @@ test("a highway alone is not a place", async () => {
   vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response('[{"lat":"13.09","lon":"77.38","class":"highway","type":"trunk"}]'));
   expect(await geocodePlace("Roadpura")).toBeNull();
 });
+
+test("says which place it matched, since many villages share a name", async () => {
+  vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify([
+    { lat: "15.90", lon: "77.62", class: "place", display_name: "Samepura, Nandavaram Mandal, Kurnool District, Andhra Pradesh, 518343, India" },
+  ])));
+  expect(await geocodePlace("samepura")).toEqual({ lat: 15.9, lon: 77.62, label: "Samepura, Nandavaram Mandal, Kurnool District" });
+});
+
+test("Rayachoti means the town in Annamayya, not the hamlet the map lists under that spelling", async () => {
+  const fetchSpy = vi.spyOn(globalThis, "fetch");
+  expect(await geocodePlace("Rayachoti")).toEqual({ lat: 14.0555, lon: 78.751 });
+  expect(fetchSpy).not.toHaveBeenCalled();
+});

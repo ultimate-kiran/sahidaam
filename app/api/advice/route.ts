@@ -49,5 +49,5 @@ export async function POST(request: Request): Promise<Response> {
     quantityQuintals: query.quantityQuintals, ratePerKm: parsed.data.ratePerKm,
     referenceDate: prices.asOf, source: prices.source, asOf: prices.asOf,
   });
-  return Response.json({ query, advice, sentence: await phraseAdvice(advice, query.crop) });
+  return Response.json({ query: { ...query, place: farmer.label ?? query.place }, advice, sentence: await phraseAdvice(advice, query.crop) });
 }

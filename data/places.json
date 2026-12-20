@@ -9,5 +9,21 @@
   "srinivaspur": { "lat": 13.3401, "lon": 78.2117 },
   "palamaner": { "lat": 13.2004, "lon": 78.7477 },
   "bagepalli": { "lat": 13.7837, "lon": 77.7972 },
-  "hosur": { "lat": 12.7183, "lon": 77.8229 }
+  "hosur": { "lat": 12.7183, "lon": 77.8229 },
+  "rayachoti": { "lat": 14.0555, "lon": 78.751 },
+  "rayachoty": { "lat": 14.0555, "lon": 78.751 },
+  "kuppam": { "lat": 12.7452, "lon": 78.3443 },
+  "bangarpet": { "lat": 12.9882, "lon": 78.1813 },
+  "bangarapet": { "lat": 12.9882, "lon": 78.1813 },
+  "gauribidanur": { "lat": 13.6134, "lon": 77.5131 },
+  "kalikiri": { "lat": 13.6483, "lon": 78.8024 },
+  "angallu": { "lat": 13.6294, "lon": 78.485 },
+  "gurramkonda": { "lat": 13.7803, "lon": 78.5891 },
+  "valmikipuram": { "lat": 13.6343, "lon": 78.6233 },
+  "vayalpad": { "lat": 13.6343, "lon": 78.6233 },
+  "v kota": { "lat": 13.002, "lon": 78.4869 },
+  "v. kota": { "lat": 13.002, "lon": 78.4869 },
+  "venkatagirikota": { "lat": 13.002, "lon": 78.4869 },
+  "hoskote": { "lat": 13.073, "lon": 77.7921 },
+  "doddaballapur": { "lat": 13.293, "lon": 77.5431 }
 }

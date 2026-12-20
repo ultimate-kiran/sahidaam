@@ -43,3 +43,19 @@ test("median of latest-date varieties per mandi; older dates ignored", () => {
 test("even count uses the mean of the middle two", () => {
   expect(medianByMandi(normalizeRecords([raw({ modal_price: "1600" }), raw()]))[0].medianModal).toBe(1700);
 });
+
+test("reads the history feed, whose field names are capitalised", () => {
+  const history = {
+    State: "Karnataka", District: "Kolar", Market: "Kolar APMC", Commodity: "Tomato", Commodity_Code: 78, Variety: "Tomato",
+    Grade: "Local", Arrival_Date: "18/12/2026", Min_Price: 300, Max_Price: 2000, Modal_Price: 1000,
+  };
+  expect(normalizeRecords([history])).toEqual([{
+    state: "Karnataka", district: "Kolar", market: "Kolar APMC", commodity: "Tomato", variety: "Tomato",
+    arrivalDate: "2026-12-18", minPrice: 300, maxPrice: 2000, modalPrice: 1000,
+  }]);
+});
+
+test("leaves out Uzhavar Sandhai farmers' markets, which sell retail", () => {
+  const rows = [raw({ market: "Hosur(Uzhavar Sandhai )" }), raw({ market: "Vellore RM" })];
+  expect(normalizeRecords(rows).map((r) => r.market)).toEqual(["Vellore RM"]);
+});

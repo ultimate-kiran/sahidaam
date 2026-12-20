@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AdviceCard } from "@/components/AdviceCard";
 import { MandiTable } from "@/components/MandiTable";
 import { QueryInput, type AdviceRequest } from "@/components/QueryInput";
@@ -18,6 +18,12 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [rate, setRate] = useState(String(DEFAULT_RATE_PER_KM));
   const lastRequest = useRef<AdviceRequest | null>(null);
+  const top = useRef<HTMLElement>(null);
+
+  // Answers and problems show at the top, but the buttons that ask are further down a phone screen.
+  useEffect(() => {
+    if (answer || problem) top.current?.scrollIntoView?.();
+  }, [answer, problem]);
 
   async function ask(request: AdviceRequest) {
     lastRequest.current = request;
@@ -53,7 +59,7 @@ export default function Home() {
   const advice = answer?.advice;
 
   return (
-    <main className="mx-auto w-full max-w-xl space-y-6 px-4 py-6">
+    <main ref={top} className="mx-auto w-full max-w-xl space-y-6 px-4 py-6">
       <header>
         <h1 className="text-3xl font-bold text-leaf">SahiDaam</h1>
         <p className="text-xl">Find the mandi where you take home the most.</p>
@@ -68,6 +74,9 @@ export default function Home() {
               {advice.status === "ok" ? `Showing saved prices from ${formatDate(advice.asOf)}` : "Live prices aren't available right now."}
             </p>
           )}
+          <p className="text-lg">
+            {`For ${answer.query.quantityQuintals} quintals of ${answer.query.crop.toLowerCase()} from ${answer.query.place}`}
+          </p>
           <AdviceCard advice={advice} sentence={answer.sentence} crop={answer.query.crop} />
           {advice.status === "ok" && (
             <>
@@ -83,7 +92,7 @@ export default function Home() {
                 </button>
               </form>
               <p className="text-base text-muted">
-                For {answer.query.quantityQuintals} quintals from {answer.query.place}. Distances are estimates. Prices: Agmarknet, data.gov.in.
+                Distances are estimates. Prices: Agmarknet, data.gov.in.
               </p>
             </>
           )}

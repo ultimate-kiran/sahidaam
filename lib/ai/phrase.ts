@@ -1,5 +1,5 @@
 import { aiClient, logFallback } from "@/lib/ai/client";
-import { AI_MODEL } from "@/lib/config";
+import { AI_MODEL, RADIUS_KM } from "@/lib/config";
 import { formatRupees } from "@/lib/format";
 import type { Advice } from "@/lib/types";
 
@@ -8,10 +8,13 @@ export function templateSentence(advice: Advice, crop: string): string {
   if (!recommended || !nearest) {
     return `No recent ${crop.toLowerCase()} prices near you. Try another crop or a nearby town.`;
   }
+  if (advice.quotes.length === 1) {
+    return `Sell at ${recommended.market}. It's the only mandi within ${RADIUS_KM} km with a recent ${crop.toLowerCase()} price.`;
+  }
   if (recommended.key === nearest.key) {
     return `Sell at your nearest mandi, ${nearest.market}. Other mandis don't pay enough extra to cover transport.`;
   }
-  return `Sell at ${recommended.market} mandi. You'll get about ${formatRupees(recommended.gainVsNearest)} more than at ${nearest.market} after transport.`;
+  return `Sell at ${recommended.market}. You'll get about ${formatRupees(recommended.gainVsNearest)} more than at ${nearest.market} after transport.`;
 }
 
 const AMOUNT_WORDS = /\b(hundred|thousand|lakh|crore|percent|per cent|double|triple|twice|half)s?\b|%/i;
@@ -39,7 +42,7 @@ export async function phraseAdvice(advice: Advice, crop: string): Promise<string
   const fallback = templateSentence(advice, crop);
   const { recommended, nearest } = advice;
   const client = aiClient();
-  if (!client || !recommended || !nearest) return fallback;
+  if (!client || !recommended || !nearest || advice.quotes.length === 1) return fallback;
   try {
     const facts = (q: typeof recommended) => ({ mandi: q.market, distanceKm: Math.round(q.distanceKm), takeHome: q.net });
     const response = await client.messages.create({

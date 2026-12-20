@@ -6,7 +6,7 @@ vi.mock("@anthropic-ai/sdk", () => ({
 import { buildAdvice } from "@/lib/advice/buildAdvice";
 import { parseQuery, readSimply } from "@/lib/ai/parseQuery";
 import { numbersAreGrounded, phraseAdvice, templateSentence } from "@/lib/ai/phrase";
-import { base } from "./helpers";
+import { A, base } from "./helpers";
 
 const advice = buildAdvice(base);
 const says = (text: string, stop_reason = "end_turn") =>
@@ -50,6 +50,11 @@ describe("phraseAdvice", () => {
   test("an API error falls back", async () => {
     create.mockRejectedValue(new Error("down"));
     expect(await phraseAdvice(advice, "Tomato")).toBe(templateSentence(advice, "Tomato"));
+  });
+  test("with only one mandi, it doesn't claim the others pay less", async () => {
+    const one = buildAdvice({ ...base, items: [A] });
+    expect(await phraseAdvice(one, "Tomato")).toBe("Sell at A. It's the only mandi within 100 km with a recent tomato price.");
+    expect(create).not.toHaveBeenCalled();
   });
   test("no data uses the template without calling the model", async () => {
     const none = buildAdvice({ ...base, items: [] });

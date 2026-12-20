@@ -1,4 +1,5 @@
 import { MAX_AGE_DAYS, MIN_GAIN_RS, RADIUS_KM } from "@/lib/config";
+import { daysBefore } from "@/lib/dates";
 import { roadKm } from "@/lib/geo/distance";
 import type { Advice, LatLon, MandiPrice, PriceSource, Quote } from "@/lib/types";
 
@@ -10,12 +11,6 @@ export function withDistances(prices: MandiPrice[], mandis: Record<string, LatLo
   return prices.flatMap((price) =>
     mandis[price.key] ? [{ price, distanceKm: roadKm(farmer, mandis[price.key]) }] : [],
   );
-}
-
-function daysBefore(isoDate: string, days: number): string {
-  const d = new Date(`${isoDate}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() - days);
-  return d.toISOString().slice(0, 10);
 }
 
 /** Ranks mandis by what the farmer takes home: price × quantity − transport. */

@@ -9,7 +9,10 @@ export const CACHE_TTL_MS = 3_600_000;
 export const DEMO_STATES = ["Andhra Pradesh", "Karnataka", "Tamil Nadu"];
 export const DEMO_CROPS = ["Tomato", "Onion", "Potato"];
 
-export const DATA_GOV_RESOURCE = "9ef84268-d588-465a-a308-a864a43d0070";
+/** Today's prices. Emptied every morning, then filled as mandis report. */
+export const TODAY_RESOURCE = "9ef84268-d588-465a-a308-a864a43d0070";
+/** The same prices for past days, up to yesterday. */
+export const HISTORY_RESOURCE = "35985678-0d79-46b4-9ed6-6f13308a1d24";
 export const AI_MODEL = "claude-haiku-5-5";
 
 /** Place searches favour this area (west, north, east, south), since many village names repeat across India. */

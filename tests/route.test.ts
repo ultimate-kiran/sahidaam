@@ -96,3 +96,9 @@ test("free text we can't understand returns 422 with an example", async () => {
     error: "parse_failed", message: 'Please say crop, quantity and village, e.g. "20 quintals tomato near Madanapalle".',
   });
 });
+
+test("the answer names the place that was matched", async () => {
+  vi.mocked(geocodePlace).mockResolvedValue({ ...farmer, label: "Samepura, Nandavaram Mandal, Kurnool District" });
+  const body = await (await post({ ...valid, place: "samepura" })).json();
+  expect(body.query.place).toBe("Samepura, Nandavaram Mandal, Kurnool District");
+});

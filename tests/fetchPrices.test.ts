@@ -28,19 +28,50 @@ test("a live success returns live rows dated today in India", async () => {
   vi.spyOn(globalThis, "fetch").mockImplementation(async () => liveResponse([liveRecord]));
   const r = await getPrices("Tomato", ["Karnataka"]);
   expect(r).toMatchObject({ source: "live", asOf: "2026-12-18" });
-  expect(r.rows.map((x) => x.market)).toEqual(["Live"]);
+  expect(r.rows.map((x) => x.market)).toContain("Live");
 });
 
 test("ignores rows for another crop even if the API returns them", async () => {
   vi.spyOn(globalThis, "fetch").mockImplementation(async () => liveResponse([liveRecord, { ...liveRecord, commodity: "Onion" }]));
-  expect((await getPrices("Tomato", ["Karnataka"])).rows).toHaveLength(1);
+  const { rows } = await getPrices("Tomato", ["Karnataka"]);
+  expect(new Set(rows.map((x) => x.commodity))).toEqual(new Set(["Tomato"]));
 });
 
 test("a second call within the hour uses the cache", async () => {
   const spy = vi.spyOn(globalThis, "fetch").mockImplementation(async () => liveResponse([liveRecord]));
   await getPrices("Tomato", ["Karnataka"]);
   await getPrices("Tomato", ["Karnataka"]);
-  expect(spy).toHaveBeenCalledTimes(1);
+  expect(spy).toHaveBeenCalledTimes(4); // today, plus the three days before
+});
+
+/** Answers each request from its resource, date and offset. */
+const serve = (answer: (q: { history: boolean; date: string | null; offset: number }) => object) =>
+  vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+    const url = new URL(String(input));
+    return new Response(JSON.stringify(answer({
+      history: url.pathname.endsWith("35985678-0d79-46b4-9ed6-6f13308a1d24"),
+      date: url.searchParams.get("filters[Arrival_Date]"),
+      offset: Number(url.searchParams.get("offset") ?? 0),
+    })));
+  });
+const historyRecord = (Market: string, Arrival_Date: string) => ({
+  State: "Karnataka", District: "D", Market, Commodity: "Tomato", Variety: "Local", Arrival_Date,
+  Min_Price: 900, Max_Price: 1100, Modal_Price: 1000,
+});
+
+test("when today's feed is still empty, it uses the three days before", async () => {
+  vi.useFakeTimers({ now: new Date("2026-12-20T01:30:00Z"), toFake: ["Date"] });
+  serve(({ history, date }) => ({ records: history && date ? [historyRecord(`On ${date}`, date)] : [] }));
+  const r = await getPrices("Tomato", ["Karnataka"]);
+  expect(r).toMatchObject({ source: "live", asOf: "2026-12-20" });
+  expect(r.rows.map((x) => x.arrivalDate).sort()).toEqual(["2026-12-17", "2026-12-18", "2026-12-19"]);
+});
+
+test("reads every page when a day has more rows than one page holds", async () => {
+  vi.useFakeTimers({ now: new Date("2026-12-20T01:30:00Z"), toFake: ["Date"] });
+  serve(({ history, offset }) =>
+    history ? { total: 0, records: [] } : { total: 2, records: offset < 2 ? [{ ...liveRecord, market: `Row ${offset}` }] : [] });
+  expect((await getPrices("Tomato", ["Karnataka"])).rows.map((x) => x.market)).toEqual(["Row 0", "Row 1"]);
 });
 
 test("a network error falls back to the snapshot for that crop and state", async () => {

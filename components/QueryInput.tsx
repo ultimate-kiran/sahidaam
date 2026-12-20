@@ -7,7 +7,7 @@ import { useSpeechInput } from "@/lib/voice";
 
 export type AdviceRequest = { crop: string; quantity: number; unit: Unit; place: string } | { text: string };
 
-const EXAMPLE: AdviceRequest = { crop: "Tomato", quantity: 20, unit: "quintal", place: "Madanapalle" };
+const EXAMPLE: AdviceRequest = { crop: "Tomato", quantity: 20, unit: "quintal", place: "Punganur" };
 const UNIT_LABELS: Record<Unit, string> = { quintal: "quintals", tonne: "tonnes", kg: "kg" };
 
 const field = "h-14 w-full rounded-lg border-2 border-line bg-white px-3 text-lg";

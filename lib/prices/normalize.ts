@@ -12,15 +12,19 @@ function isoDate(v: unknown): string | null {
   return m ? `${m[3]}-${m[2]}-${m[1]}` : null;
 }
 
-/** Turns raw data.gov.in records into clean rows. Rows without a usable price, date or market are dropped. */
+/** Tamil Nadu's farmers' markets: small stalls selling to shoppers at retail prices, so no use for a bulk load. */
+const RETAIL_MARKET = /uzhavar\s+sandhai/i;
+
+/** Turns raw data.gov.in records into clean rows. Rows without a usable price, date or market, and retail markets, are dropped. */
 export function normalizeRecords(raw: unknown[]): PriceRow[] {
   return raw.flatMap((item) => {
     if (typeof item !== "object" || item === null) return [];
-    const r = item as Record<string, unknown>;
+    // Today's feed says "modal_price", the history feed says "Modal_Price".
+    const r: Record<string, unknown> = Object.fromEntries(Object.entries(item).map(([k, v]) => [k.toLowerCase(), v]));
     const modalPrice = price(r.modal_price);
     const arrivalDate = isoDate(r.arrival_date);
     const market = text(r.market);
-    if (modalPrice === null || arrivalDate === null || !market) return [];
+    if (modalPrice === null || arrivalDate === null || !market || RETAIL_MARKET.test(market)) return [];
     return [{
       state: text(r.state), district: text(r.district), market,
       commodity: text(r.commodity), variety: text(r.variety), arrivalDate, modalPrice,

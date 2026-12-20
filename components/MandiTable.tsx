@@ -1,4 +1,4 @@
-import { formatRupees } from "@/lib/format";
+import { formatDate, formatRupees } from "@/lib/format";
 import type { Advice } from "@/lib/types";
 
 export function MandiTable({ advice }: { advice: Advice }) {
@@ -21,6 +21,7 @@ export function MandiTable({ advice }: { advice: Advice }) {
               {q.key === advice.nearest?.key && (
                 <span className="ml-2 inline-block rounded bg-line px-2 text-base font-normal">nearest</span>
               )}
+              <span className="block text-base font-normal text-muted">{formatDate(q.arrivalDate)}</span>
             </td>
             <td className="px-2 text-right">{Math.round(q.distanceKm)}</td>
             <td className="px-2 text-right">{formatRupees(q.medianModal)}</td>

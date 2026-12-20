@@ -1,1 +1,210 @@
-{}
+{
+  "Andhra Pradesh|Annamayya|B.Kothakota H/Q Angallu": {
+    "lat": 13.6294,
+    "lon": 78.485
+  },
+  "Andhra Pradesh|Annamayya|Guramkonda Sub-yard of AMC Valmikipuram": {
+    "lat": 13.7803,
+    "lon": 78.5891
+  },
+  "Andhra Pradesh|Annamayya|Kalikiri APMC": {
+    "lat": 13.6483,
+    "lon": 78.8024
+  },
+  "Andhra Pradesh|Annamayya|Madanapalli APMC": {
+    "lat": 13.5558,
+    "lon": 78.5015
+  },
+  "Andhra Pradesh|Annamayya|Mulakalacheruvu APMC": {
+    "lat": 13.8146,
+    "lon": 78.268
+  },
+  "Andhra Pradesh|Annamayya|Punganur APMC": {
+    "lat": 13.4043,
+    "lon": 78.5567
+  },
+  "Andhra Pradesh|Annamayya|Valmikipuram APMC": {
+    "lat": 13.6343,
+    "lon": 78.6233
+  },
+  "Andhra Pradesh|Chittor|Kuppam APMC": {
+    "lat": 12.7452,
+    "lon": 78.3443
+  },
+  "Andhra Pradesh|Chittor|Palamaner APMC": {
+    "lat": 13.2004,
+    "lon": 78.7477
+  },
+  "Andhra Pradesh|Chittor|V. Kota Sub-yard of AMC Palamaneru": {
+    "lat": 13.002,
+    "lon": 78.4869
+  },
+  "Andhra Pradesh|Kurnool|Kurnool APMC": {
+    "lat": 15.8309,
+    "lon": 78.0425
+  },
+  "Andhra Pradesh|Kurnool|Pattikonda APMC": {
+    "lat": 15.3954,
+    "lon": 77.5014
+  },
+  "Andhra Pradesh|YSR Kadapa|Yerraguntla APMC": {
+    "lat": 14.6372,
+    "lon": 78.5395
+  },
+  "Karnataka|Belagavi|Belgaum APMC": {
+    "lat": 15.8573,
+    "lon": 74.5069
+  },
+  "Karnataka|Bengaluru Rural|Doddaballapur APMC": {
+    "lat": 13.293,
+    "lon": 77.5431
+  },
+  "Karnataka|Bengaluru Rural|Hoskote APMC": {
+    "lat": 13.073,
+    "lon": 77.7921
+  },
+  "Karnataka|Bengaluru South|Ramanagara APMC": {
+    "lat": 12.7253,
+    "lon": 77.2805
+  },
+  "Karnataka|Bengaluru|Bengaluru APMC": {
+    "lat": 12.9768,
+    "lon": 77.5901
+  },
+  "Karnataka|Bengaluru|Binny Mill (FF&V) Bengaluru APMC": {
+    "lat": 12.9683,
+    "lon": 77.5598
+  },
+  "Karnataka|Chamarajanagar|Chamarajanagar APMC": {
+    "lat": 11.9544,
+    "lon": 77.1069
+  },
+  "Karnataka|Chamarajanagar|Gundlupet APMC": {
+    "lat": 11.8085,
+    "lon": 76.6916
+  },
+  "Karnataka|Chikkaballapur|Bagepalli APMC": {
+    "lat": 13.7837,
+    "lon": 77.7972
+  },
+  "Karnataka|Chikkaballapur|Chintamani APMC": {
+    "lat": 13.3987,
+    "lon": 78.0533
+  },
+  "Karnataka|Chikkaballapur|Gauribidanur APMC": {
+    "lat": 13.6134,
+    "lon": 77.5131
+  },
+  "Karnataka|Chikkamagaluru|Chikkamagaluru APMC": {
+    "lat": 13.318,
+    "lon": 75.7739
+  },
+  "Karnataka|Chikkamagaluru|Kadur APMC": {
+    "lat": 13.5503,
+    "lon": 76.0087
+  },
+  "Karnataka|Davangere|Davangere APMC": {
+    "lat": 14.4661,
+    "lon": 75.9206
+  },
+  "Karnataka|Dharwad|APMC Hubballi": {
+    "lat": 15.3518,
+    "lon": 75.138
+  },
+  "Karnataka|Gadag|Gadag APMC": {
+    "lat": 15.4222,
+    "lon": 75.6377
+  },
+  "Karnataka|Hassan|Arakalgud APMC": {
+    "lat": 12.7628,
+    "lon": 76.0623
+  },
+  "Karnataka|Hassan|Belur APMC": {
+    "lat": 13.1646,
+    "lon": 75.8635
+  },
+  "Karnataka|Hassan|Hassan APMC": {
+    "lat": 13.0071,
+    "lon": 76.0993
+  },
+  "Karnataka|Haveri|Ranebennur APMC": {
+    "lat": 14.6166,
+    "lon": 75.6342
+  },
+  "Karnataka|Kalaburagi|Kalaburagi APMC": {
+    "lat": 17.331,
+    "lon": 76.8334
+  },
+  "Karnataka|Kolar|Bangarpet APMC": {
+    "lat": 12.9882,
+    "lon": 78.1813
+  },
+  "Karnataka|Kolar|Kolar APMC": {
+    "lat": 13.1367,
+    "lon": 78.1337
+  },
+  "Karnataka|Kolar|Mulbagal APMC": {
+    "lat": 13.166,
+    "lon": 78.3927
+  },
+  "Karnataka|Mandya|K.R. Pet APMC": {
+    "lat": 12.6655,
+    "lon": 76.4896
+  },
+  "Karnataka|Mysuru|Mysuru APMC": {
+    "lat": 12.3041,
+    "lon": 76.653
+  },
+  "Karnataka|Shivamogga|Shimoga APMC": {
+    "lat": 13.9326,
+    "lon": 75.575
+  },
+  "Karnataka|Udupi|Udupi APMC": {
+    "lat": 13.3419,
+    "lon": 74.7473
+  },
+  "Karnataka|Vijayanagara|Hospet APMC": {
+    "lat": 15.2665,
+    "lon": 76.3872
+  },
+  "Karnataka|Vijayapura|Vijayapura APMC": {
+    "lat": 16.827,
+    "lon": 75.7175
+  },
+  "Tamil Nadu|Kallakurichi|Ulundurpet RM": {
+    "lat": 11.6908,
+    "lon": 79.2887
+  },
+  "Tamil Nadu|Kannyiakumari|Vadaseri RM": {
+    "lat": 8.192,
+    "lon": 77.4326
+  },
+  "Tamil Nadu|Namakkal|Tiruchengode RM": {
+    "lat": 11.3787,
+    "lon": 77.8949
+  },
+  "Tamil Nadu|Thiruchirappalli|Thuraiyur RM": {
+    "lat": 11.1519,
+    "lon": 78.5957
+  },
+  "Tamil Nadu|Thirupathur|Thirupathur RM": {
+    "lat": 12.4909,
+    "lon": 78.5647
+  },
+  "Tamil Nadu|Thiruppur|Udumalpettai RM": {
+    "lat": 10.5839,
+    "lon": 77.25
+  },
+  "Tamil Nadu|Tiruvarur|Valangaiman RM": {
+    "lat": 10.8898,
+    "lon": 79.3935
+  },
+  "Tamil Nadu|Vellore|Vellore RM": {
+    "lat": 12.9072,
+    "lon": 79.131
+  },
+  "Tamil Nadu|Villupuram|Tindivanam RM": {
+    "lat": 12.2262,
+    "lon": 79.6515
+  }
+}

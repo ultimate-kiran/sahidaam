@@ -1,5 +1,8 @@
 export type LatLon = { lat: number; lon: number };
 
+/** label: the place a search matched, e.g. "Rayachoty, Rayachoti Mandal, Annamayya". */
+export type Place = LatLon & { label?: string };
+
 export type PriceRow = {
   state: string; district: string; market: string; commodity: string; variety: string;
   /** YYYY-MM-DD */

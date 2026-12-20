@@ -21,7 +21,7 @@ export default function About() {
       <section className="space-y-3">
         <h2 className={h2}>From price to advice</h2>
         <ol className="list-decimal space-y-2 pl-6">
-          <li>Get today&apos;s mandi prices from Agmarknet, through data.gov.in.</li>
+          <li>Get the latest mandi prices from Agmarknet, through data.gov.in: today&apos;s, and up to {MAX_AGE_DAYS} days back for mandis that haven&apos;t reported yet.</li>
           <li>Take one price per mandi: the middle price across the varieties it reported.</li>
           <li>Estimate the road distance as the straight line × {ROAD_FACTOR}, and keep mandis within {RADIUS_KM} km.</li>
           <li>Take home = price × quantity − distance × transport cost.</li>
@@ -38,6 +38,8 @@ export default function About() {
         <h2 className={h2}>What to know about the numbers</h2>
         <ul className="list-disc space-y-2 pl-6">
           <li>Prices older than {MAX_AGE_DAYS} days are not used. Every answer shows its price date.</li>
+          <li>Prices are averages for the day. What you get depends on your quality and variety.</li>
+          <li>Tamil Nadu&apos;s Uzhavar Sandhai farmers&apos; markets are left out. They sell small amounts at retail prices, so they would mislead a farmer with a full load.</li>
           <li>If the live feed is down, the app uses saved prices and says so.</li>
           <li>Transport starts at {formatRupees(DEFAULT_RATE_PER_KM)} per km, one way. Change it to match your vehicle.</li>
           <li>Mandi fees, loading and spoilage are not counted.</li>
