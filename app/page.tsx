@@ -64,7 +64,9 @@ export default function Home() {
       {answer && advice && (
         <div className="space-y-5">
           {advice.source === "snapshot" && (
-            <p className="rounded-lg bg-marigold px-4 py-3 font-semibold">Showing saved prices from {formatDate(advice.asOf)}</p>
+            <p className="rounded-lg bg-marigold px-4 py-3 font-semibold">
+              {advice.status === "ok" ? `Showing saved prices from ${formatDate(advice.asOf)}` : "Live prices aren't available right now."}
+            </p>
           )}
           <AdviceCard advice={advice} sentence={answer.sentence} crop={answer.query.crop} />
           {advice.status === "ok" && (

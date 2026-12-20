@@ -106,3 +106,12 @@ test("no prices nearby shows the sentence and no table", async () => {
   expect(await screen.findByText(/No recent tomato prices near you/)).toBeTruthy();
   expect(screen.queryByRole("table")).toBeNull();
 });
+
+test("with no live feed and nothing saved, it doesn't claim to show saved prices", async () => {
+  const none = { ...buildAdvice({ ...base, items: [] }), source: "snapshot" as const };
+  vi.mocked(fetch).mockImplementation(async () => answer(none, "No recent tomato prices near you."));
+  render(<Home />);
+  fireEvent.click(screen.getByRole("button", { name: "Try an example" }));
+  expect(await screen.findByText("Live prices aren't available right now.")).toBeTruthy();
+  expect(screen.queryByText(/saved prices/)).toBeNull();
+});

@@ -24,6 +24,9 @@ describe("numbersAreGrounded", () => {
     ["Sell at B for ₹9,999 more", false],
     ["You earn 6% more at B", false],
     ["You earn ₹2,150.75 more", false],
+    ["You earn two thousand more at B", false],
+    ["You earn ten percent more at B", false],
+    ["You earn double at B", false],
   ])("%s → %s", (sentence, ok) => expect(numbersAreGrounded(sentence, advice)).toBe(ok));
 });
 

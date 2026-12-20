@@ -8,9 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "snapshot": "tsx --env-file=.env.local scripts/snapshot.ts",
-    "geocode": "tsx --env-file=.env.local scripts/geocode-mandis.ts",
-    "probe": "tsx --env-file=.env.local scripts/probe.ts"
+    "snapshot": "tsx --env-file=.env.local scripts/snapshot.mts",
+    "geocode": "tsx --env-file=.env.local scripts/geocode-mandis.mts",
+    "probe": "tsx --env-file=.env.local scripts/probe.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

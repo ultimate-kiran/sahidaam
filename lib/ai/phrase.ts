@@ -14,8 +14,11 @@ export function templateSentence(advice: Advice, crop: string): string {
   return `Sell at ${recommended.market} mandi. You'll get about ${formatRupees(recommended.gainVsNearest)} more than at ${nearest.market} after transport.`;
 }
 
-/** True when every number in the sentence is one the code calculated. */
+const AMOUNT_WORDS = /\b(hundred|thousand|lakh|crore|percent|per cent|double|triple|twice|half)s?\b|%/i;
+
+/** True when every number in the sentence is one the code calculated. Amounts in words can't be checked, so they fail. */
 export function numbersAreGrounded(sentence: string, advice: Advice): boolean {
+  if (AMOUNT_WORDS.test(sentence)) return false;
   const allowed = new Set([advice.quantityQuintals, advice.ratePerKm]);
   for (const q of [advice.recommended, advice.nearest]) {
     if (!q) continue;
