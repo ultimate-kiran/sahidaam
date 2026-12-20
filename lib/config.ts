@@ -11,3 +11,6 @@ export const DEMO_CROPS = ["Tomato", "Onion", "Potato"];
 
 export const DATA_GOV_RESOURCE = "9ef84268-d588-465a-a308-a864a43d0070";
 export const AI_MODEL = "claude-haiku-5-5";
+
+/** Place searches favour this area (west, north, east, south), since many village names repeat across India. */
+export const REGION_VIEWBOX = "74.0,18.5,81.0,8.0";
