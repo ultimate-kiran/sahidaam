@@ -4,6 +4,8 @@
 
 Say or type "20 quintals tomato near Madanapalle". SahiDaam gets the latest government mandi prices, subtracts the cost of getting there, and answers in plain English, on screen and out loud.
 
+**Try it: https://sahidaam-sepia.vercel.app**
+
 Built solo for the Adaptics Open Innovation Hackathon (MnM), 2026.
 
 ## How it decides
